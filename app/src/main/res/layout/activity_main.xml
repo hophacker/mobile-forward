@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9FAFB"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="短信转发到飞书"
+            android:textColor="#181410"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#6B7280"
+            android:textSize="13sp" />
+
+        <Switch
+            android:id="@+id/enabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="启用转发"
+            android:textColor="#181410"
+            android:textSize="16sp" />
+
+        <TextView style="@style/Label" android:text="飞书机器人 Webhook 地址" />
+        <EditText
+            android:id="@+id/webhook"
+            style="@style/Field"
+            android:hint="https://open.feishu.cn/open-apis/bot/v2/hook/..."
+            android:inputType="textUri" />
+
+        <TextView style="@style/Label" android:text="签名密钥（机器人开启「签名校验」时填写）" />
+        <EditText
+            android:id="@+id/secret"
+            style="@style/Field"
+            android:hint="可留空"
+            android:inputType="textVisiblePassword" />
+
+        <TextView style="@style/Label" android:text="设备名称（显示在消息里）" />
+        <EditText
+            android:id="@+id/device"
+            style="@style/Field"
+            android:inputType="text" />
+
+        <TextView style="@style/Label" android:text="卡1 本机号码（显示在消息标题里，读不到时手动填写）" />
+        <EditText
+            android:id="@+id/sim1"
+            style="@style/Field"
+            android:inputType="phone" />
+
+        <TextView style="@style/Label" android:text="卡2 本机号码" />
+        <EditText
+            android:id="@+id/sim2"
+            style="@style/Field"
+            android:inputType="phone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/save"
+                style="@style/Primary"
+                android:text="保存" />
+
+            <Button
+                android:id="@+id/test"
+                style="@style/Secondary"
+                android:layout_marginStart="12dp"
+                android:text="发送测试" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/battery"
+            style="@style/Secondary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="12dp"
+            android:text="允许后台运行（关闭电池优化）" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="最近记录"
+            android:textColor="#181410"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/log"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#FFFFFF"
+            android:fontFamily="monospace"
+            android:padding="12dp"
+            android:textColor="#374151"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
