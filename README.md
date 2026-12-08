@@ -186,6 +186,10 @@ app/src/main/java/com/lingti/smsforward/
 
 欢迎 Issue 和 PR。
 
+## 许可证
+
+[MIT](LICENSE)
+
 ---
 
 ## English
@@ -200,3 +204,5 @@ app/src/main/java/com/lingti/smsforward/
 - No server needed; config (webhook, secret, numbers) lives only on the phone.
 
 Build with JDK 17 + Android SDK 35: `./gradlew assembleDebug`, install the APK, fill in the webhook and secret, tap **发送测试** (send test). RCS / iMessage-style chat messages and MMS are not SMS and are not forwarded.
+
+Licensed under the [MIT License](LICENSE).
