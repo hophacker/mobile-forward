@@ -99,6 +99,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 判断是否生效：`adb logcat | grep -E "proxyBroadcast:\[com.lingti.smsforward\]|transition to: hibernation"`，正常情况下不应再出现 `proxy:true` / `hibernation`。
 
+4. **关闭「验证码安全保护」**：信息 → 右上角 ⋮ → 设置 → 高级 → 验证码安全保护。它默认开启，开着时系统识别为验证码的短信**只交给系统信息 App**，其他 App 收不到广播，所以普通通知能转发、验证码（银行、云厂商、税务……）一条都不转发。也可以用 adb：
+
+   ```bash
+   adb shell settings put system verifition_sms_protect_enable 0   # 键名里的拼写是华为的原样
+   ```
+
+   关掉后，任何有短信权限的 App 都能读到验证码；只给信得过的 App 短信权限。
+
 ### 其他厂商
 
 | 厂商 | 需要打开的设置 |
@@ -127,6 +135,9 @@ adb shell cmd appops set $PKG RUN_ANY_IN_BACKGROUND allow
 
 **飞书没收到，App「最近记录」里也没有“收到 …”**
 短信广播没送到 App。先确认这条短信真的是普通 SMS（见下一条），再检查[后台保活](#后台保活必读)设置。
+
+**普通短信都能转发，唯独验证码短信不转发（华为 / 荣耀）**
+系统的「验证码安全保护」把验证码短信拦在了系统信息 App 里，见[华为 / 荣耀](#华为--荣耀emui--harmonyos--magicos)第 4 步。
 
 **对方发的是 iMessage / 5G 消息 / 华为畅连消息**
 这些走的是数据通道而不是运营商短信，Android 不会发出 `SMS_RECEIVED` 广播，本 App 收不到。彩信（MMS）目前也不转发。
